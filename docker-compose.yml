@@ -1,7 +1,9 @@
 services:
   app:
+    # Limite de RAM: el NAS (18 GB) se quedo sin memoria el 19/11/2026.
+    mem_limit: 512m
     build: .
-    restart: unless-stopped
+    restart: "no"   # diferido: lo arranca el vigilante (vigilante/data/diferidos.txt), 15/12/2026
     env_file: .env
     ports:
       - "3011:3000"
@@ -20,8 +22,10 @@ services:
       - deporte-net
 
   db:
+    # Limite de RAM: el NAS (18 GB) se quedo sin memoria el 19/11/2026.
+    mem_limit: 512m
     image: postgres:16-alpine
-    restart: unless-stopped
+    restart: "no"   # diferido: lo arranca el vigilante (vigilante/data/diferidos.txt), 15/12/2026
     environment:
       POSTGRES_DB: deporte_pedrola
       POSTGRES_USER: deporte
