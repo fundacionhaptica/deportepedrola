@@ -124,6 +124,8 @@ jobs:
               [[ "${match}" =~ [=:][[:space:]]*$ ]] && continue
               # Saltar placeholders del CI generados en el paso anterior
               [[ "${match}" =~ ci-placeholder ]] && continue
+              # Saltar lecturas del almacenamiento del navegador (token de sesion del usuario, no un secreto)
+              [[ "${match}" =~ (sessionStorage|localStorage)\.getItem ]] && continue
 
               echo "::error::Posible secreto hardcodeado en ${f}: ${match}"
               fails=$((fails + 1))
